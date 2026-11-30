@@ -1,0 +1,12 @@
+# Power buttons: three authenticated Host routes plus the Client header actions.
+# Tune the commands or the delay here; the defaults suit a Linux systemd machine
+# with the bundle's root/install.sh helper (see README) for the Windows action.
+- insert:
+    - id: power-buttons
+      name: '@local/power-buttons'
+      # config:
+      #   rebootCommand: [systemctl, reboot]
+      #   poweroffCommand: [systemctl, poweroff]
+      #   windowsCommand: [sudo, '-n', /usr/local/bin/dsh-boot-windows]
+      #   windowsCheckCommand: [sudo, '-n', /usr/local/bin/dsh-boot-windows, --check]
+      #   delaySeconds: 3

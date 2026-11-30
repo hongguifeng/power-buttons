@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Power buttons",
+    "description": "Adds restart and shut-down buttons to the Session header. Either button asks for confirmation, then runs this computer's systemctl reboot or systemctl poweroff through the Harness Host."
+  }
+}

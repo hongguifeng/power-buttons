@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Set the firmware's one-shot next boot entry to Windows Boot Manager.
+#
+# Installed to /usr/local/bin by the bundle's root/install.sh and allowed through
+# a NOPASSWD sudoers rule. It can do exactly one thing: find the
+# "Windows Boot Manager" UEFI entry and point BootNext at it for the next boot.
+# The boot order itself is left untouched, so Ubuntu stays the default afterwards.
+#
+# Usage:
+#   dsh-boot-windows --check   read-only: report the entry that would be used
+#   dsh-boot-windows           set BootNext to that entry
+set -euo pipefail
+
+if [ ! -d /sys/firmware/efi ]; then
+  echo "this machine is not booted in UEFI mode" >&2
+  exit 1
+fi
+
+command -v efibootmgr >/dev/null 2>&1 || {
+  echo "efibootmgr is not installed (apt install efibootmgr)" >&2
+  exit 1
+}
+
+entry="$(efibootmgr 2>/dev/null \
+  | sed -nE 's/^Boot([0-9A-Fa-f]{4})[*]?[[:space:]]+Windows Boot Manager.*/\1/p' \
+  | head -n1)"
+
+if [ -z "${entry}" ]; then
+  echo "no 'Windows Boot Manager' entry in efibootmgr output" >&2
+  exit 1
+fi
+
+case "${1:-}" in
+  --check)
+    printf 'Windows Boot Manager entry %s is available\n' "${entry}"
+    exit 0
+    ;;
+  "")
+    ;;
+  *)
+    echo "usage: dsh-boot-windows [--check]" >&2
+    exit 2
+    ;;
+esac
+
+efibootmgr --bootnext "${entry}" >/dev/null
+printf 'next boot: Windows Boot Manager (%s)\n' "${entry}"

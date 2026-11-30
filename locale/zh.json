@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "电源按钮",
+    "description": "在会话标题栏右侧增加“重启电脑”和“关机”两个按钮。点击后先确认，再由 Harness Host 执行本机的 systemctl reboot 或 systemctl poweroff。"
+  }
+}
